@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Badgers - Video en Loop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: #1e2a36;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #2c4c3b;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h2 {
+            color: #e8f0e8;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        .video-container {
+            padding: 30px;
+            background: #15232e;
+            text-align: center;
+        }
+
+        video {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .descripcion {
+            color: #b8d0c5;
+            margin: 20px 0 25px 0;
+            line-height: 1.6;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            background: #2c4c3b;
+            color: #e8f0e8;
+            border: none;
+            padding: 10px 22px;
+            font-size: 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #3d6b53;
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 600px) {
+            .video-container {
+                padding: 20px;
+            }
+            
+            button {
+                padding: 8px 18px;
+                font-size: 13px;
+            }
+            
+            .header h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Badgers en Accion</h2>
+    </div>
+    
+    <div class="video-container">
+        <video id="miVideo" loop autoplay >
+            <source src="assets/Badgers.mp4" type="video/mp4">
+            Tu navegador no soporta el elemento de video.
+        </video>
+        
+        <div class="descripcion">
+            <p>Video en loop infinito | Badgers corriendo y jugando</p>
+        </div>
+        
+        <div class="botones">
+            <button onclick="reproducirVideo()">Reproducir</button>
+            <button onclick="pausarVideo()">Pausar</button>
+            <button onclick="reiniciarVideo()">Reiniciar</button>
+            <!--<button onclick="silenciarVideo()">Silenciar</button>-->
+            <!--<button onclick="activarSonidoVideo()">Activar sonido</button>-->
+        </div>
+    </div>
+</div>
+
+<script>
+    const video = document.getElementById('miVideo');
+    
+    function reproducirVideo() {
+        video.play();
+    }
+    
+    function pausarVideo() {
+        video.pause();
+    }
+    
+    function reiniciarVideo() {
+        video.currentTime = 0;
+        video.play();
+    }
+    
+    function silenciarVideo() {
+        video.muted = true;
+    }
+    
+    function activarSonidoVideo() {
+        video.muted = false;
+    }
+</script>
+
+</body>
+</html>
